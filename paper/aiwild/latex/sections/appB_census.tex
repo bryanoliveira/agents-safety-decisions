@@ -1,0 +1,26 @@
+
+The full-text analysis ran after the map was fixed. It covers the \fact{F-900} works in the scope of the \fact{F-902} questions, over \fact{F-901} safety decisions, and reads every one whose full text we could obtain. \fact{F-903} of those works have an open-access full text on record, and \fact{F-904} of these could be fetched. Of the \fact{F-3880} works with no readable open-access text, \fact{F-3881} have an arXiv preprint with the same title, and all of those were read. A work in the scope of more than one question is read once for each, which gives \fact{F-3883} readings of \fact{F-3884} works. For each decision a work is assigned to, a reading records the position the text takes, whether that position is tested against a control, measured without one or asserted, and whether a utility, latency, token or dollar cost is reported. After the readings for a question are complete, a separate check asks whether the full text supports the work's assignment to the decision and the evidence class inferred from its abstract. A position is counted only for a decision the work was assigned to; \fact{F-928} additional position was recorded and not counted. A decision with only one or two works in scope is reported as counts, never as a share.
+
+The open-access texts were read by \fact{F-927} models, gpt-5.6-sol (\fact{F-3528} readings) and claude-opus-5 (\fact{F-3529} readings), and the arXiv preprints by claude-sonnet-5.5. An earlier stage of the pipeline also read a sample of \fact{F-3544} open-access works from the safety-related themes in full, with gpt-5.6-sol (\fact{F-3546} readings) and claude-opus-5 (\fact{F-3547} readings), to compare what was extracted from abstracts with the full texts. The findings of this paper do not rest on that sample.
+
+Open access limits the analysis. Safety, Security, and Compliance has \fact{F-211} works; \fact{F-371} of those works have an open-access full text on record. \fact{F-905} of the \fact{F-903} open-access works in scope could not be fetched: W7136075696 under the contested decisions; W4412751227 under the open decisions; W7126266967, W7127085515 and W7130392031 under approval gates.
+
+For each text, the reader also recorded the venue it names, or that it is a preprint. \fact{F-4181} works were read as preprints and \fact{F-4180} in a text that names a venue. A work read as a preprint can have a published version, and a named venue does not show how the work was reviewed. \Cref{tab:peer_review} gives the evidence classes for both groups, which divide alike.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Positions of the full-text analysis by the text read: one that names a venue, or a preprint. The lower rows count only the positions that pass the assignment check.}\label{tab:peer_review}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Text read & positions & control & no control & asserted & cost reported \\
+\midrule
+names a venue & \fact{F-4182} & \fact{F-4183} & \fact{F-4184} & \fact{F-4185} & \fact{F-4186} \\
+preprint & \fact{F-4187} & \fact{F-4188} & \fact{F-4189} & \fact{F-4190} & \fact{F-4191} \\
+\midrule
+names a venue, check passed & \fact{F-4192} & \fact{F-4193} & \fact{F-4194} & \fact{F-4195} & \fact{F-4196} \\
+preprint, check passed & \fact{F-4197} & \fact{F-4198} & \fact{F-4199} & \fact{F-4200} & \fact{F-4201} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{census-table}

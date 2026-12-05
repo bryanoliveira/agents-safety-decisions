@@ -1,0 +1,52 @@
+
+This section walks through the safety decisions in the order a builder meets them: first the questions the corpus has converged on, then the ones it debates, then the largest still open, then the ones almost nobody has written about. For each it gives the available answers; \cref{sec:census} reports what the full texts show. The decisions analyzed in full text are labeled S1--S16 (\cref{tab:decision_labels}); \cref{tab:safety_map_full} lists every other safety decision. \Cref{fig:map} shows the safety part of the map.
+
+\begin{figure*}[t]
+\centering
+\vspace{-8pt}
+\resizebox{0.98\textwidth}{!}{\input{figs/map}}
+\vspace{-6pt}
+\caption{The safety part of the decision map (\fact{F-335} decisions under Safety, Security, and Compliance, Human Oversight and Interaction, and Output Validation and Safety). Each row is a subtheme; the bar is the decision count, segmented by consensus status: green = dominant, orange = contested, blue = open, gray = thin. A number inside a segment counts that segment's decisions; the number after a bar counts the row. Labels mark the decisions analyzed in full text, S1--S16 (\cref{tab:decision_labels}; \cref{tab:census_options} lists their leading options); every other decision is in \cref{tab:safety_map_full}.}\label{fig:map}
+\end{figure*}
+
+\subsection{The dominant conventions}\label{sec:dominant}
+
+Safety, Security, and Compliance holds \fact{F-4174} \settled decisions. The most-covered of them, which we also analyze in full text, describe the architecture the corpus has converged on. A builder who follows them commits to runtime privilege checks, action-level enforcement, deterministic boundaries, layered defenses, an external policy proxy, enforcement logic outside the model, hard constraints on tools, and evaluation of the deployed agent rather than of the base model.
+
+The best-covered convention governs robustness evaluation itself: robustness against adversarial attack is established by benchmarking and red-teaming the deployed agent system, not the base model (\dlabel{D-0540}, \dworks{D-0540} works; leading answer: \optname{\dopt{D-0540}{1}}) \citeat{D-0540}{W4388926678,W4403884175,W4415981620,W7138189915}. Privilege is constrained at runtime, by policy evaluation, allowlists and bounded autonomy rather than by training alone (\dlabel{D-0434}, \dworks{D-0434} works) \citeat{D-0434}{W7167088649,W7171522810}. Tool-using agents are governed by deterministic rules and hard constraints, with runtime monitoring a less common answer (\dlabel{D-0575}, \dworks{D-0575} works) \citeat{D-0575}{W7170148714,W7141156656}. Policy for tool execution sits in an external proxy between agent and tools (\dlabel{D-0502}, \dworks{D-0502} works) \citeat{D-0502}{W7161682596,W7162996603}. The logic that enforces policy on agent actions resides outside the model, in a deterministic mechanism or a runtime layer decoupled from it (\dlabel{D-0504}, \dworks{D-0504} works), and \doptn{D-0504}{2} works keep it inside the agent \citeat{D-0504}{W7161438877,W7152401484,W7126440029,W7165646966}. Safety is enforced on the action or tool call rather than on the text the model produces (\dlabel{D-0522}, \dworks{D-0522} works) \citeat{D-0522}{W7130727638,W7134107258}. Security boundaries are enforced by deterministic or structural mechanisms rather than by in-band probabilistic filtering (\dlabel{D-0536}, \dworks{D-0536} works) \citeat{D-0536}{W7165673943,W7166687811}. Defenses are layered rather than concentrated in a single guard (\dlabel{D-0533}, \dworks{D-0533} works) \citeat{D-0533}{W7164323515,W7160256211}. \fact{F-4175} distinct works address the \fact{F-4174} \settled decisions of Safety, Security, and Compliance.
+
+Two cautions apply. The conventions are young: \fact{F-3535} of the \fact{F-211} Safety, Security, and Compliance works date from 2025 or 2026. And many \settled statuses sit near the half threshold (\cref{tab:sensitivity}): at a 0.6-share threshold \fact{F-3712} of the \fact{F-3708} safety-related \settled decisions keep the label, while the \openstatus and \thin counts barely move.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Status counts for the safety-related decisions (\fact{F-335} in all) when one threshold in the status rule changes and the others stay as defined; when each cluster of decisions that ask the same question counts once (\fact{F-3740} clusters); and when options that give the same answer are not merged. The judge found such options in \fact{F-3701} of the \fact{F-3700} non-thin decisions.}\label{tab:sensitivity}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Variant & dominant & contested & open & thin \\
+\midrule
+rule as defined & \fact{F-3708} & \fact{F-3709} & \fact{F-3710} & \fact{F-3711} \\
+dominant at a 0.6-share & \fact{F-3712} & \fact{F-3713} & \fact{F-3714} & \fact{F-3715} \\
+dominant at a 0.8-share & \fact{F-3720} & \fact{F-3721} & \fact{F-3722} & \fact{F-3723} \\
+contested at a 0.3-share & \fact{F-3728} & \fact{F-3729} & \fact{F-3730} & \fact{F-3731} \\
+thin below a 5-work floor & \fact{F-3732} & \fact{F-3733} & \fact{F-3734} & \fact{F-3735} \\
+overlapping decisions counted once & \fact{F-3743} & \fact{F-3744} & \fact{F-3745} & \fact{F-3746} \\
+options not merged & \fact{F-4170} & \fact{F-4171} & \fact{F-4172} & \fact{F-4173} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The debated choices}\label{sec:contested}
+
+The contested decisions are about where a check should sit, and they are the choices a builder must make without a convention to fall back on. The largest asks where in the agent pipeline security and safety checks should be enforced (\dlabel{D-0501}, \dworks{D-0501} works, \dstatus{D-0501}), and the corpus splits between \optname{\dopt{D-0501}{1}} (\doptn{D-0501}{1} works) and \optname{\dopt{D-0501}{2}} (\doptn{D-0501}{2} works), with \optname{\dopt{D-0501}{3}} and \optname{\dopt{D-0501}{4}} close behind (\doptn{D-0501}{3} works each) \citeat{D-0501}{W4415332657,W7170093703,W7166867193,W7135043996,W7135225108,W7171371499}. The neighboring decisions contest how actions are verified and governed, between \optname{\dopth{D-0520}{1}} and cryptographic proofs (\dlabel{D-0520}, \dworks{D-0520} works) \citeat{D-0520}{W7129194285,W7133310015,W7167796228}; where injection detection belongs, at input, output or pre-execution (\dlabel{D-0598}, \dworks{D-0598} works) \citeat{D-0598}{W7161679589,W7162515343,W7163537687,W7164323515}; and whether to accept modest overhead or a large utility loss (\dlabel{D-0566}, \dworks{D-0566} works) \citeat{D-0566}{W7140082020,W7166867193,W7135043996}. These are real choices with named alternatives on each side; \cref{sec:census} reports how often the full texts compare them directly.
+
+\subsection{The open questions}\label{sec:open}
+
+The open decisions are about enforcement while the agent acts, and they have more works than the dominant and contested ones without converging on an answer. The largest decision of the safety map asks how safety, policy and behavioral constraints are enforced on agent actions (\dlabel{D-0507}, \dworks{D-0507} works, \dstatus{D-0507}), with the works spread across \doptions{D-0507} options: \optname{\dopth{D-0507}{1}}, \optname{\dopth{D-0507}{2}}, \optname{\dopth{D-0507}{3}}, \optname{\dopth{D-0507}{4}} and \optname{\dopth{D-0507}{5}} \citeat{D-0507}{W4415333036,W4415972402,W4417307818,W4414920221,W7140316651,W7169508870,W7167796025}. Its sibling asks how constraints are monitored during execution and tool use (\dlabel{D-0508}, \dworks{D-0508} works), answered by runtime interception, stateful governance and schema validation \citeat{D-0508}{W7124168536,W7160539043,W4416551460,W4414970489,W4416037168}. The open prompt-injection decision asks how safety is enforced against malicious inputs or outputs (\dlabel{D-0547}, \dworks{D-0547} works), answered by \optname{\dopth{D-0547}{1}} and by formal threat-modeling and deterministic-constraint options \citeat{D-0547}{W4416549951,W7166886473,W4414448146,W7155192759,W4396570393,W7128053634,W7165906364}. Under Human Oversight and Interaction, the leading decision asks how human oversight enters the agent workflow (\dlabel{D-0996}, \dworks{D-0996} works, \dstatus{D-0996}); its leading answer is \optname{\dopt{D-0996}{1}} (\doptn{D-0996}{1} works), ahead of \optname{\dopt{D-0996}{2}}, \optname{\dopt{D-0996}{3}} and \optname{\dopt{D-0996}{4}} \citeat{D-0996}{W4415744094,W4414692390,W4416398083,W7166721213,W4414803168,W7143297097,W4415274545}. For a researcher, these are the questions where a single well-controlled study would change what the map can say.
+
+\subsection{The questions almost nobody has asked}\label{sec:thin}
+
+Beyond the open decisions sit the \thin ones: \fact{F-324} under Safety, Security, and Compliance, \fact{F-329} under Human Oversight and Interaction and \fact{F-334} under Output Validation and Safety, each addressed by one or two works (\fact{F-3538} distinct works in total). We did not analyze them in full text, so their answers are reported from abstracts. Examples show the range of what is still unconsolidated: how trust and provenance should be managed in multi-agent systems, answered by explicit provenance ledgers or by formal trust-context separation (\dlabel{D-0431}, \dworks{D-0431} works) \citeat{D-0431}{W7138071996,W7152586670}; how backdoor or poisoning attacks are detected in multi-agent systems, answered by mutual reasoning between agents or by self-consistency verification (\dlabel{D-0457}, \dworks{D-0457} works) \citeat{D-0457}{W4417299798,W4417307862}; and how privacy should be enforced when context leaves the agent for external planners or tools, answered by multi-layered privacy enforcement or by schema-constrained projection (\dlabel{D-0480}, \dworks{D-0480} works) \citeat{D-0480}{W7154627353,W7161772091}. \Cref{tab:safety_map_full} lists all of them. A builder facing one of these questions has no convention to inherit, and a researcher facing one has little prior work to compete with.
+
+\subsection{How much of this is measured}\label{sec:coverage}
+
+The abstracts already say how they support their answers. Under Safety, Security, and Compliance, the synthesis classifies \fact{F-998} of \fact{F-3533} evidence statements as controlled-evaluation claims and \fact{F-999} as asserted claims; under Human Oversight and Interaction, \fact{F-339} of \fact{F-3534} and \fact{F-319}. \Cref{sec:census} examines what such claims rest on in the full texts.

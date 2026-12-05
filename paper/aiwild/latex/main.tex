@@ -1,0 +1,70 @@
+\input{preamble}
+
+
+
+
+\title{The Safety Decisions Behind LLM Agents: Options, Conventions, and Open Questions}
+\author{
+  \textbf{the authors L. M. de the authors}$^{1,2}$ \And  
+  \textbf{Daniel M. Pedrozo}$^{1,2}$ \And
+  \textbf{Luana G. B. Martins}$^{1,2}$ \And
+  \textbf{Vinicius A. Aguiar}$^{1,2}$ \And
+  \textbf{Rodrigo Z. Fanucchi}$^{1}$ \And
+  \textbf{Telma W. de L. Soares}$^{1,2}$ \AND %
+  {\normalfont$^1$Center of Excellence in Artificial Intelligence (CEIA)} \\ 
+  {\normalfont$^2$Institute of Informatics, Federal University of Goiás (UFG), Brazil} \\
+  \texttt{bryanoliveira@discente.ufg.br}
+}
+
+\begin{document}
+\maketitle
+
+
+
+
+\begin{abstract}
+Builders of LLM-based agents face many safety decisions, such as how much autonomy to grant, where a safety check should sit, what enforces a policy while the agent acts and when to ask a person, and the literature offers several answers to each. This paper aims to be a guide to those decisions: the available answers, which of them have been tested, and which comparisons the field still lacks. Using a pipeline of language models, we screen the literature on LLM agents down to \fact{F-120} works and organize what their abstracts propose into a map of \fact{F-335} safety decisions and the answers given to each. For \fact{F-901} of those decisions we then analyze the full text of every work we could obtain, \fact{F-3884} in total, and classify whether each work tests its answer against a control, measures it without one, or only asserts it. Where one answer dominates a decision, it is usually tested: in \fact{F-3807} of \fact{F-3806} cases the work runs a control. The most contested decision, where safety checks should sit in the agent pipeline, is tested by direct comparison of placements in \fact{F-4161} of its \fact{F-4160} controlled works, but only \fact{F-4162} report what each placement costs, which a builder needs in order to choose. Approval gates are the most common answer for human oversight, yet only \fact{F-4164} of the \fact{F-4163} controlled works compares a gate against no gate on a safety outcome, and it does so in a simulation. The missing comparisons are specific, and each could be run by a single research group.
+\end{abstract}
+
+\input{sections/sec1_intro}
+\input{sections/sec2_related}
+
+\section{Method}\label{sec:method}
+\input{sections/sec3_method}
+
+\section{The Questions and Their Answers}\label{sec:map}
+\input{sections/sec4_map}
+
+\section{What the Full Texts Show}\label{sec:census}
+\input{sections/sec5_census}
+
+\section{Discussion}\label{sec:discussion}
+\input{sections/sec6_discussion}
+
+\section{Conclusion}\label{sec:conclusion}
+\input{sections/sec7_conclusion}
+
+\begin{ack}
+This work has been funded by P\&D CEMIG/ANEEL PD-04950-D0677/2023 supported by the Center of Excellence in
+Artificial Intelligence (CEIA), with financial resources from the MCTI grant number 057/2023, signed with EMBRAPII.
+\end{ack}
+
+
+\bibliography{references,foundations}
+
+\clearpage
+\appendix
+
+\section{Reproducibility Statement}\label{sec:app_repro}
+\input{sections/appA_reproducibility}
+
+\section{Full-Text Analysis Protocol and Per-Decision Counts}\label{sec:app_census}
+\input{sections/appB_census}
+
+\section{Decision Labels and the Full Safety Decision Table}\label{sec:app_map}
+\input{sections/appC_map}
+
+\section{Search Query}\label{sec:app_queries}
+\input{facets}
+
+\end{document}

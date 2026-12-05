@@ -1,0 +1,27 @@
+
+\Cref{tab:decision_labels} maps the labels S1--S16 to the decision identifiers of the released data, and \cref{tab:census_options} lists the leading options of each of those decisions. \Cref{tab:safety_map_full} lists every decision of the safety-related themes, without its options. The repository holds the rest (\cref{sec:app_repro}): for each decision, every option and the works that support it. An option is synthesized from abstracts, and its work count shows how common the answer is in this corpus, not that the answer works or was tested. Taxonomy induction reads the screened works in batches and reports a decision when two or more works of a batch address it. Every batch returned, so the model read all \fact{F-123} works with evidence about a mechanism. It assigned \fact{F-144} works to a decision and the others to none.
+
+\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}llp{7.4cm}lr@{}}
+\caption{The \fact{F-901} decisions analyzed in full text: the label used in the text, the identifier in the released data (\cref{tab:safety_map_full}), the decision, its consensus status and its number of works.}\label{tab:decision_labels}\\
+\toprule
+label & id & decision & status & works \\ \midrule \endfirsthead
+\toprule
+label & id & decision & status & works \\ \midrule \endhead
+\dlabelmaprows
+\bottomrule
+\end{longtable}
+\normalsize
+
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{11.4cm}r@{}}
+\caption{The leading options of the decisions analyzed in full text, ordered by number of works. Options are synthesized from abstracts, with those that give the same answer merged; a work can support more than one option, so the counts need not sum to the decision's number of works. The repository holds every option and its supporting works (\cref{sec:app_repro}).}\label{tab:census_options}\\
+\toprule option & works \\ \midrule \endfirsthead
+\toprule option & works \\ \midrule \endhead
+\midrule \multicolumn{2}{r}{\emph{continued}} \\ \endfoot
+\bottomrule \endlastfoot
+\doptleadrows
+\end{longtable}
+\normalsize
+
+\input{safety-decisions}

@@ -1,0 +1,25 @@
+# Build artifacts
+paper/aiwild/latex/main.pdf
+paper/aiwild/latex/build.log
+paper/aiwild/latex/cited-works.json
+paper/aiwild/latex/neurips_2026.sty
+
+# Unpacked facet rows (ship as search/results/facet-rows-2026-08-27.tar.gz)
+search/results/T1-*.json
+
+# LaTeX byproducts
+*.aux
+*.bbl
+*.blg
+paper/aiwild/latex/*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+__pycache__/
+
+# Run logs are reproduction inputs under data/, even if a user's global ignore
+# file excludes *.log.
+!data/**/*.log
